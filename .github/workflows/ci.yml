@@ -29,12 +29,12 @@ jobs:
               uses: actions/setup-node@v4
               with:
                 node-version: 22
-                cache: pnpm 
+                cache: npm 
             
             # Step 3: Install dependencies
             - name: Install dependencies
-              run: pnpm ci
+              run: npm ci
 
             # Step 4: Run automated tests
             - name: Run tests
-              run: pnpm test
+              run: npm test
