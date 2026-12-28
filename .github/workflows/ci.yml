@@ -20,21 +20,27 @@ jobs:
         # Instructions to execute
         steps:
 
-            # Step 1: Download our repository
+            # Download project code
             - name: Checkout repository
               uses: actions/checkout@v4
 
-            # Step 2: Install Node.js
+            # Install pnpm 
+            - name: Setup pnpm 
+              uses: pnpm/action-setup@v6
+              with:
+                version: 10
+
+            # Install Node.js
             - name: Setup Node.js
               uses: actions/setup-node@v4
               with:
                 node-version: 22
-                cache: npm 
+                cache: pnpm 
             
-            # Step 3: Install dependencies
+            # Install project dependencies
             - name: Install dependencies
-              run: npm ci
+              run: pnpm install --frozen-lockfile
 
-            # Step 4: Run automated tests
+            # Run automated tests
             - name: Run tests
-              run: npm test
+              run: pnpm test
