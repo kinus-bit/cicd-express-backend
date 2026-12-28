@@ -1,0 +1,40 @@
+name: Express Backend CI
+
+# When should this workflow execute
+on:
+    push:
+        branches:
+            - main
+
+    pull_request:
+        branches:
+            - main
+
+# Tasks that GitHub must execute
+jobs:
+    test:
+
+        # Operating system for the runner
+        runs-on: ubuntu-latest
+
+        # Instructions to execute
+        steps:
+
+            # Step 1: Download our repository
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            # Step 2: Install Node.js
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                node-version: 22
+                cache: pnpm 
+            
+            # Step 3: Install dependencies
+            - name: Install dependencies
+              run: pnpm ci
+
+            # Step 4: Run automated tests
+            - name: Run tests
+              run: pnpm test
