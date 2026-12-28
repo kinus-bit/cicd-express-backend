@@ -14,7 +14,7 @@ app.get("/", (req, res) => {
 // Health check endpoint
 app.get("/health", (req,res) => {
     res.status(200).json({
-        status: "OK",
+        status: "ERROR",
         message: "API is running"
     });
 });
